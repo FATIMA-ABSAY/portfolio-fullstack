@@ -1,0 +1,17 @@
+# Frontend Docker build context
+node_modules
+dist
+dist-ssr
+.env
+.env.*
+*.log
+npm-debug.log*
+coverage
+.git
+.gitignore
+.vscode
+.idea
+
+# Docker files themselves
+Dockerfile
+.dockerignore

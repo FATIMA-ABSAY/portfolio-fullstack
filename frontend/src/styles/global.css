@@ -1,0 +1,10 @@
+/**
+ * Global Styles
+ *
+ * TailwindCSS base imports and global CSS customizations.
+ * Imported once in main.tsx to apply styles application-wide.
+ */
+
+@import 'tailwindcss';
+
+/* Custom global styles can be added below */

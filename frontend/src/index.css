@@ -1,0 +1,166 @@
+/**
+ * Global Styles
+ *
+ * TailwindCSS base imports and global CSS customizations.
+ * Imported once in main.tsx to apply styles application-wide.
+ */
+
+@import 'tailwindcss';
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-sans);
+}
+
+/* Global horizontal overflow guard — decorative elements may visually overflow
+   their container while remaining non-scrollable; clip prevents unintended scroll. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Smooth scrolling for the single-page anchor navigation */
+html {
+  scroll-behavior: smooth;
+  /* Global base font slightly larger for better readability across the site */
+  font-size: 18px;
+}
+
+/* Offset applied when a section is targeted, so the sticky navbar never overlaps it */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* =========================
+   DESIGN TOKENS (TAILWIND THEME)
+ ========================= */
+
+@theme inline {
+  /* Sage palette — wired to the global CSS variables declared in :root */
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-primary-hover: var(--primary-hover);
+  --color-bg-alt: var(--bg-alt);
+  --color-soft: var(--soft);
+  --color-dark: var(--dark);
+  --color-text: var(--text);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-border: var(--border);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* =========================
+   GLOBAL CSS VARIABLES — SAGE PALETTE
+ ========================= */
+
+:root {
+  /* Sage green (primary) */
+  --primary: #648574;
+  --primary-hover: #4E6D5E;
+  /* Sage green (accent) */
+  --accent: #8FAE9B;
+  /* Soft neutral (light backgrounds) */
+  --soft: #F5F3EE;
+  /* Dark (main dark / text) */
+  --dark: #263A35;
+  /* Text */
+  --text: #263A35;
+  /* Text muted */
+  --text-muted: #777873;
+  /* Background */
+  --bg: #F5F3EE;
+  --bg-alt: #EAE9E2;
+  /* Card */
+  --card: #FFFFFF;
+  /* Border */
+  --border: rgba(100, 133, 116, 0.15);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* =========================
+   HERO ANIMATION
+ ========================= */
+
+/* Hero background image positioning: full-bleed cover, anchored right on desktop */
+.hero-background {
+  background-position: right center;
+  background-size: cover;
+}
+
+@media (max-width: 768px) {
+  .hero-background {
+    background-position: 72% center;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out both;
+}
+
+/* =========================
+   SCROLLBAR & SELECTION
+ ========================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+html {
+  scrollbar-color: var(--primary) var(--bg);
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--card);
+}
+
+/* =========================
+   REDUCED MOTION
+ ========================= */
+
+/* Visitors who prefer reduced motion get the same states, instantly */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    animation: none;
+  }
+}

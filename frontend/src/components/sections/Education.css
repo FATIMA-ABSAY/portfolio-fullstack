@@ -1,0 +1,835 @@
+/**
+ * Education Section Styles
+ *
+ * Modern academic section design:
+ * - centered header (graduation eyebrow, serif title, decorative underline,
+ *   subtitle),
+ * - two-column layout: photo-based diploma composition with floating
+ *   glassmorphism cards (left) and diploma cards (right).
+ *
+ * Palette (portfolio sage family) + typography (serif headings, sans-serif body).
+ */
+
+/* =========================
+   SECTION / BACKGROUND
+========================= */
+
+.education {
+  position: relative;
+  background-color: var(--bg, #F5F3EE);
+  background-image:
+    radial-gradient(circle at 85% 8%, rgba(100, 133, 116, 0.06) 0%, rgba(100, 133, 116, 0) 45%),
+    radial-gradient(circle at 8% 92%, rgba(245, 243, 238, 0.9) 0%, rgba(245, 243, 238, 0) 50%),
+    radial-gradient(rgba(100, 133, 116, 0.14) 1.6px, rgba(100, 133, 116, 0) 1.7px),
+    radial-gradient(rgba(100, 133, 116, 0.08) 1.6px, rgba(100, 133, 116, 0) 1.7px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 170' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='waveGrad' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F5F1E8'/%3E%3Cstop offset='1' stop-color='%23F5F3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,85 C180,25 360,140 540,85 C720,20 900,140 1080,85 C1260,20 1320,140 1440,85 L1440,170 L0,170 Z' fill='url(%23waveGrad)'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size:
+    auto,
+    auto,
+    72px 72px,
+    72px 72px,
+    100% 170px;
+  background-position:
+    0% 0%,
+    0% 0%,
+    calc(100% - 72px) calc(100% - 72px),
+    calc(100% - 36px) calc(100% - 36px),
+    0% 100%;
+  font-family: var(--font-sans);
+}
+
+/* Decorative background — large soft sage abstract blob (top-left) */
+
+.education::before {
+  content: '';
+  position: absolute;
+  top: -5rem;
+  left: -5rem;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 46% 54% 52% 48% / 48% 46% 54% 52%;
+  background-image:
+    radial-gradient(circle at 32% 30%, rgba(100, 133, 116, 0.1) 0%, rgba(100, 133, 116, 0) 60%),
+    radial-gradient(circle at 70% 62%, rgba(100, 133, 116, 0.07) 0%, rgba(100, 133, 116, 0) 60%);
+  background-size: 100% 100%, 65% 65%;
+  background-position: 0% 0%, 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Decorative background — minimal botanical branch (bottom-left) */
+
+.education::after {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  bottom: -1rem;
+  width: 11rem;
+  height: 6.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 70' width='120' height='70'%3E%3Cpath d='M14 60 C 36 50, 46 38, 56 22' stroke='%23A8BE97' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cg fill='%23A8BE97'%3E%3Cellipse cx='52' cy='30' rx='11' ry='4.5' transform='rotate(-32 52 30)'/%3E%3Cellipse cx='44' cy='38' rx='9' ry='3.8' transform='rotate(-14 44 38)'/%3E%3Cellipse cx='60' cy='20' rx='9' ry='3.8' transform='rotate(-58 60 20)'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =========================
+   SECTION CONTAINER
+========================= */
+
+.education__container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 3.5rem 1.5rem 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .education__container {
+    padding: 5rem 3rem 4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .education__container {
+    padding: 3.5rem 1.25rem 3.5rem;
+  }
+}
+
+/* =========================
+   HEADER — CENTERED
+========================= */
+
+.education__header {
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.education__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  background: rgba(100, 133, 116, 0.12);
+  border: 1px solid rgba(100, 133, 116, 0.12);
+  color: #4E6D5E;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.education__eyebrow svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.education__title {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+  color: #1A0E06;
+  text-align: center;
+}
+
+.education__title-underline {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+  margin: 1.5rem auto 0;
+}
+
+.education__description {
+  margin: 1.5rem auto 0;
+  max-width: 40rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #6B5B4E;
+  text-align: center;
+}
+
+/* =========================
+   LAYOUT — ILLUSTRATION + CARDS
+========================= */
+
+.education__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  margin-top: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  .education__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 4rem;
+    margin-top: 3rem;
+    align-items: center;
+  }
+}
+
+@media (max-width: 1023px) {
+  .education__layout {
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+}
+
+/* Visual — photo composition */
+
+.edu-visual__stage {
+  position: relative;
+}
+
+.edu-visual__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20rem;
+  height: 20rem;
+  border-radius: 50%;
+  background: #F5F3EE;
+  opacity: 0.55;
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.edu-visual__frame {
+  position: absolute;
+  top: 1.125rem;
+  left: -1.125rem;
+  width: calc(100% + 1.125rem);
+  height: 25.5rem;
+  border: 2px solid #648574;
+  border-radius: 999px 999px 1.75rem 1.75rem;
+}
+
+.edu-visual__photo {
+  position: relative;
+  height: 25.5rem;
+  border-radius: 999px 999px 1.75rem 1.75rem;
+  overflow: hidden;
+  background: #F5F3EE;
+}
+
+.edu-visual__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.edu-visual__photo:hover img {
+  transform: scale(1.04);
+}
+
+.edu-visual__photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26, 14, 6, 0.25), rgba(26, 14, 6, 0) 45%);
+  pointer-events: none;
+}
+
+.edu-visual__photo-small {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -0.5rem;
+  width: 8.33rem;
+  height: 8.33rem;
+  border-radius: 50%;
+  border: 6px solid #ffffff;
+  overflow: hidden;
+  box-shadow: 0 1.125rem 2.5rem -1rem rgba(26, 14, 6, 0.45);
+  z-index: 2;
+}
+
+.edu-visual__photo-small img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Floating glassmorphism cards */
+.edu-visual__float-card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1.125rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 1.125rem 2.5rem -1.25rem rgba(26, 14, 6, 0.35);
+}
+
+.edu-visual__float-card .edu-visual__float-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  color: #4E6D5E;
+  flex-shrink: 0;
+}
+
+.edu-visual__float-card .edu-visual__float-icon--gold {
+  color: #c9a227;
+}
+
+.edu-visual__float-text {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1A0E06;
+}
+
+.edu-visual__float-card--license {
+  top: 1.25rem;
+  left: 1.25rem;
+}
+
+.edu-visual__float-card--grade {
+  bottom: 2.5rem;
+  left: 0.75rem;
+}
+
+/* Cards */
+
+.education__cards {
+  min-width: 0;
+}
+
+.education__timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.75rem;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.education-card {
+  background: #ffffff;
+  border: 1px solid rgba(100, 133, 116, 0.15);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 18px 40px -22px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.education__cards.is-visible .education-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.education__cards.is-visible .education-card:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.education-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(100, 133, 116, 0.6);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 30px 56px -22px rgba(0, 0, 0, 0.26);
+  transition-delay: 0s;
+}
+
+.education__cards.is-visible .education-card:hover {
+  transition-delay: 0s;
+}
+
+/* Horizontal layout — icon + content */
+
+.education-card__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.education-card__icon {
+  flex: 0 0 auto;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 14px;
+  background: rgba(245, 243, 238, 0.55);
+  border: 1px solid rgba(100, 133, 116, 0.12);
+  color: #4E6D5E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.education-card__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.education-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.education-card__degree {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1A0E06;
+}
+
+.education-card__institution {
+  margin-top: 0.375rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #4E6D5E;
+}
+
+.education-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+  margin-top: 0.875rem;
+}
+
+.education-card__period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6B5B4E;
+}
+
+.education-card__period svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: #4E6D5E;
+}
+
+.education-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(100, 133, 116, 0.1);
+  border: 1px solid rgba(100, 133, 116, 0.2);
+  color: #4E6D5E;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.education-card__badge svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: currentColor;
+}
+
+/* =========================
+   VISUAL — FLOATING CARDS
+========================= */
+
+@keyframes edu-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.edu-visual__float-card {
+  animation: edu-float 6s ease-in-out infinite;
+}
+
+.edu-visual__float-card--grade {
+  animation-delay: 1.2s;
+}
+
+/* =========================
+   RESPONSIVE — VISUAL
+========================= */
+
+@media (max-width: 920px) {
+  .edu-visual__photo,
+  .edu-visual__frame {
+    height: 17.75rem;
+  }
+
+  .education::after {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .edu-visual__photo-small {
+    display: none;
+  }
+
+  .edu-visual__float-card--grade {
+    display: none;
+  }
+
+  .education::before,
+  .education::after {
+    display: none;
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 640px) {
+  .education-card {
+    padding: 1.5rem;
+  }
+
+  .education-card__inner {
+    gap: 1rem;
+  }
+
+  .education-card__icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 12px;
+  }
+
+  .education-card__icon svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .education-card__degree {
+    font-size: 1.25rem;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .education-card,
+  .education__cards.is-visible .education-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .education__cards.is-visible .education-card:hover {
+    transform: none;
+  }
+
+  .edu-visual__float-card {
+    animation: none;
+  }
+
+  .edu-visual__photo img {
+    transition: none;
+  }
+}
+
+/* =========================
+   CARD — DESCRIPTION & ACTIONS
+========================= */
+
+.education-card__description {
+  margin-top: 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #6B5B4E;
+}
+
+.education-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.education-card__actions > .education-card__details {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.5rem;
+  border: 1px solid rgba(100, 133, 116, 0.45);
+  border-radius: 999px;
+  background: rgba(100, 133, 116, 0.06);
+  color: #4E6D5E;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.education-card__actions > .education-card__details:hover {
+  background: rgba(100, 133, 116, 0.12);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -16px rgba(100, 133, 116, 0.5);
+}
+
+.education-card__actions > .education-card__details svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  transition: transform 0.25s ease;
+}
+
+.education-card__actions > .education-card__details:hover svg {
+  transform: translateX(2px);
+}
+
+@media (max-width: 640px) {
+  .education-card__actions > .education-card__details {
+    width: 100%;
+  }
+}
+
+/* =========================
+   MODAL — VIEW DETAILS POPUP
+========================= */
+
+.education-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(3, 43, 32, 0.7);
+  animation: experience-modal-fade 0.3s ease;
+}
+
+.education-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #f7f3ea;
+  border: 1px solid #E7D8C6;
+  border-radius: 20px;
+  padding: 2.25rem 2rem 2rem;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+  animation: experience-modal-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.education-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid #E7D8C6;
+  background: #ffffff;
+  color: #4E6D5E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.education-modal__close:hover {
+  background: rgba(100, 133, 116, 0.1);
+}
+
+.education-modal__close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.education-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.education-modal__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 4.5rem;
+  padding: 0.625rem;
+  background: #ffffff;
+  border: 1px solid #E7D8C6;
+  border-radius: 14px;
+}
+
+.education-modal__logo svg {
+  width: 2rem;
+  height: 2rem;
+  color: #4E6D5E;
+}
+
+.education-modal__heading {
+  min-width: 0;
+}
+
+.education-modal__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1A0E06;
+}
+
+.education-modal__company {
+  margin-top: 0.25rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #4E6D5E;
+}
+
+.education-modal__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.education-modal__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6B5B4E;
+}
+
+.education-modal__meta-item svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: #4E6D5E;
+}
+
+.education-modal__description {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #6B5B4E;
+}
+
+.education-modal__section {
+  margin-top: 1.5rem;
+}
+
+.education-modal__section-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1A0E06;
+}
+
+.education-modal__project-description {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #6B5B4E;
+}
+
+.education-modal__list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+}
+
+.education-modal__list li {
+  position: relative;
+  padding-left: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #6B5B4E;
+}
+
+.education-modal__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: #4E6D5E;
+}
+
+.education-modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  row-gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.education-modal__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 1.875rem;
+  padding: 0 0.75rem;
+  border-radius: 0;
+  background: rgba(100, 133, 116, 0.08);
+  border: 1px solid rgba(100, 133, 116, 0.25);
+  color: #1A0E06;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .education-modal {
+    padding: 1rem;
+    align-items: center;
+  }
+
+  .education-modal__panel {
+    max-height: 86vh;
+    padding: 2.25rem 1.25rem 1.75rem;
+  }
+}

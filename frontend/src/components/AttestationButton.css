@@ -1,0 +1,243 @@
+/**
+ * AttestationButton Component Styles
+ *
+ * Pill-shaped "View attestation" trigger and the accessible modal
+ * viewer used to display attestation files (PDF or image) in the sage palette.
+ */
+
+/* =========================
+   ATTESTATION BUTTON
+========================= */
+
+.attestation-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  min-height: 48px;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--primary, #648574);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.attestation-button:hover {
+  background: var(--primary-hover, #4E6D5E);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -12px rgba(100, 133, 116, 0.25);
+}
+
+.attestation-button:focus-visible {
+  outline: 2px solid var(--accent, #648574);
+  outline-offset: 2px;
+}
+
+/* =========================
+   ATTESTATION MODAL
+========================= */
+
+.attestation-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(26, 14, 6, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: attestation-overlay-in 0.3s ease-out both;
+}
+
+@keyframes attestation-overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.attestation-modal-overlay.attestation-modal-overlay--closing {
+  animation: attestation-overlay-out 0.3s ease-in both;
+}
+
+@keyframes attestation-overlay-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.attestation-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 95vw;
+  max-width: 900px;
+  height: 90vh;
+  background: var(--card, #ffffff);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px -20px rgba(26, 14, 6, 0.5);
+  animation: attestation-modal-in 0.35s ease-out both;
+}
+
+.attestation-modal--closing {
+  animation: attestation-modal-out 0.3s ease-in both;
+}
+
+@keyframes attestation-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes attestation-modal-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.attestation-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border, rgba(100, 133, 116, 0.15));
+}
+
+.attestation-modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--dark, #1A0E06);
+}
+
+.attestation-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: var(--soft, #F5F3EE);
+  color: var(--primary, #4E6D5E);
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.attestation-modal__close:hover {
+  background: var(--primary, #4E6D5E);
+  color: #ffffff;
+}
+
+.attestation-modal__close:focus-visible {
+  outline: 2px solid var(--accent, #648574);
+  outline-offset: 2px;
+}
+
+.attestation-modal__body {
+  flex: 1;
+  overflow: auto;
+  background: var(--bg, #FDFAF5);
+}
+
+.attestation-modal__body iframe,
+.attestation-modal__body img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.attestation-modal__body img {
+  object-fit: contain;
+}
+
+.attestation-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border, rgba(100, 133, 116, 0.15));
+}
+
+.attestation-modal__download,
+.attestation-modal__open {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.attestation-modal__download {
+  color: var(--accent, #648574);
+}
+
+.attestation-modal__open {
+  color: var(--primary, #4E6D5E);
+}
+
+.attestation-modal__download:hover,
+.attestation-modal__open:hover {
+  opacity: 0.75;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* Mobile: almost full screen. Desktop: capped at 900px (max-width on the box). */
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .attestation-modal-overlay,
+  .attestation-modal-overlay.attestation-modal-overlay--closing,
+  .attestation-modal,
+  .attestation-modal--closing {
+    animation: none;
+  }
+}

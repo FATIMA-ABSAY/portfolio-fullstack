@@ -1,0 +1,404 @@
+/**
+ * Certificates Section Styles
+ *
+ * Animations + decorative background for the certificates section.
+ *
+ * Palette: sage green #648574, deep sage #4E6D5E, soft neutral #F5F3EE, dark #1A0E06.
+ * Typography: Playfair Display (display) + Inter (body).
+ */
+
+/* =========================
+   SECTION — DECORATIVE BACKGROUND
+========================= */
+
+#certificates {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--bg, #F5F3EE);
+  background-image:
+    radial-gradient(ellipse 55% 45% at 12% 0%, rgba(100, 133, 116, 0.5) 0%, rgba(100, 133, 116, 0) 70%),
+    radial-gradient(ellipse 50% 40% at 88% 100%, rgba(100, 133, 116, 0.3) 0%, rgba(100, 133, 116, 0) 70%),
+    linear-gradient(to bottom, #4E6D5E 0%, #648574 55%, #4E6D5E 100%);
+}
+
+/* Subtle dot grid fading out at the edges */
+
+#certificates::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(245, 243, 238, 0.08) 1.2px, rgba(245, 243, 238, 0) 1.3px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(circle at 70% 20%, black 0%, transparent 70%);
+  mask-image: radial-gradient(circle at 70% 20%, black 0%, transparent 70);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* =========================
+   CARDS — SCROLL ANIMATION
+========================= */
+
+.certificates-grid.is-visible .animate-fade-in-up {
+  animation: certificates-fade-in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes certificates-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.certificates-grid .animate-fade-in-up {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* =========================
+   CARDS — HOVER
+========================= */
+
+.certificate-card {
+  position: relative;
+  border-radius: 24px;
+  background: #f7f3ea;
+  border: 1px solid rgba(100, 133, 116, 0.12);
+  box-shadow: 0 20px 40px -16px rgba(100, 133, 116, 0.3);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease;
+}
+
+/* Card title — deep sage on cream */
+.certificate-card h3 {
+  color: #4E6D5E;
+}
+
+.certificate-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.06),
+    0 34px 60px -20px rgba(26, 14, 6, 0.35);
+}
+
+/* Concentric decorative circles — slow rotation on hover */
+
+.certificate-card::after {
+  content: '';
+  position: absolute;
+  top: -3.5rem;
+  right: -3.5rem;
+  width: 14rem;
+  height: 14rem;
+  border-radius: 50%;
+  background-image:
+    radial-gradient(circle, rgba(100, 133, 116, 0.08) 0 2px, transparent 2.5px),
+    radial-gradient(circle, rgba(100, 133, 116, 0.06) 0 4px, transparent 4.5px);
+  background-size: 140px 140px, 100px 100px;
+  background-position: 0% 0%, 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.certificate-card:hover::after {
+  animation: certificates-ring-spin 60s linear infinite;
+}
+
+@keyframes certificates-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* In progress card — dashed border drift + pulsing sage dot */
+
+.certificate-card--in-progress::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 1rem;
+  border: 2px dashed rgba(100, 133, 116, 0.45);
+  pointer-events: none;
+  animation: certificates-border-drift 6s ease-in-out infinite;
+}
+
+@keyframes certificates-border-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(3px, -3px);
+  }
+}
+
+.certificate-card--in-progress::after {
+  content: '';
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--accent, #648574);
+  animation: certificates-pulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes certificates-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: 0.6;
+  }
+}
+
+/* =========================
+   BUTTON — VIEW CERTIFICATE
+========================= */
+
+.certificate-card .attestation-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.certificate-card .attestation-button:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* =========================
+   BUTTON — VIEW CERTIFICATE (SAGE ACCENT)
+========================= */
+
+#certificates .attestation-button {
+  border: 1.5px solid #648574;
+  background: transparent;
+  color: #648574;
+}
+
+#certificates .attestation-button:hover {
+  background: #648574;
+  color: #ffffff;
+}
+
+/* =========================
+   CARDS — STATUS & ACCENTS
+========================= */
+
+/* Icon — sage pastel (completed) / sage pastel (in progress) */
+
+.certificate-icon {
+  background: #F5F3EE;
+  color: #648574;
+}
+
+.certificate-icon svg {
+  color: #648574;
+}
+
+.certificate-icon--in-progress {
+  background: #F5F3EE;
+  color: #648574;
+}
+
+.certificate-icon--in-progress svg {
+  color: #648574;
+}
+
+/* Status badge — sage capsule (completed) / sage capsule (in progress) */
+
+.certificate-badge {
+  border-radius: 9999px;
+}
+
+.certificate-badge--completed {
+  background: #648574;
+  color: #ffffff;
+}
+
+.certificate-badge--in-progress {
+  background: #648574;
+  color: #ffffff;
+}
+
+/* =========================
+   HEADER (CENTERED)
+ ========================= */
+
+.certificates__container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 3.5rem 1.5rem 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .certificates__container {
+    padding: 5rem 3rem 4rem;
+  }
+}
+
+.certificates__heading {
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.certificates__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(100, 133, 116, 0.14);
+  color: #263A35;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.certificates__eyebrow-line {
+  width: 1.25rem;
+  height: 1px;
+  background: var(--accent, #648574);
+  opacity: 0.55;
+}
+
+.certificates__eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  background: rgba(100, 133, 116, 0.2);
+  color: #648574;
+}
+
+.certificates__eyebrow-badge svg {
+  width: 0.8125rem;
+  height: 0.8125rem;
+}
+
+.certificates__eyebrow-text {
+  color: #263A35;
+}
+
+.certificates__title {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+  color: #263A35;
+}
+
+.certificates__title-accent {
+  color: #648574;
+}
+
+.certificates__title-underline {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+  margin: 1.5rem auto 0;
+}
+
+.certificates__description {
+  margin: 1.5rem auto 0;
+  max-width: 40rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #777873;
+  text-align: center;
+}
+
+.certificate-card .attestation-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
+  transform: translateX(-200);
+  pointer-events: none;
+}
+
+.certificate-card .attestation-button:hover::after {
+  animation: certificates-shine 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes certificates-shine {
+  from {
+    transform: translateX(-200%);
+  }
+
+  to {
+    transform: translateX(200%);
+  }
+}
+
+/* =========================
+   RESPONSIVE — DECORATIONS
+========================= */
+
+@media (max-width: 920px) {
+  #certificates::after {
+    background-size: 28px 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  #certificates::after {
+    background-size: 22px 22px;
+    opacity: 0.5;
+  }
+
+  .certificate-card:hover {
+    transform: none;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  #certificates::after,
+  .certificate-card::after,
+  .certificate-card--in-progress::before,
+  .certificate-card--in-progress::after,
+  .certificate-card:hover::after,
+  .certificate-card .attestation-button::after,
+  .certificates-grid.is-visible .animate-fade-in-up {
+    animation: none;
+  }
+
+  .certificates-grid .animate-fade-in-up {
+    opacity: 1;
+    transform: none;
+  }
+
+  .certificate-card:hover {
+    transform: none;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.05),
+      0 18px 40px -22px rgba(0, 0, 0, 0.16);
+  }
+}

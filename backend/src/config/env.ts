@@ -10,6 +10,21 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+if ((process.env.NODE_ENV || 'development') === 'production') {
+  const jwtSecret = (process.env.JWT_SECRET || '').trim();
+
+  if (
+    jwtSecret === '' ||
+    jwtSecret === 'dev-secret-change-me' ||
+    jwtSecret === 'change-me' ||
+    jwtSecret === 'change-me-to-a-long-random-secret'
+  ) {
+    throw new Error(
+      'JWT_SECRET is required in production. Set the JWT_SECRET environment variable to a strong, randomly generated secret before starting the server.',
+    );
+  }
+}
+
 export const env = {
   /** Node environment: development | production | test */
   nodeEnv: process.env.NODE_ENV || 'development',

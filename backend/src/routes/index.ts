@@ -14,7 +14,7 @@ const router = Router();
 router.use(`/api/${env.apiVersion}`, v1Routes);
 
 /** Health check endpoint for monitoring and Docker healthchecks */
-router.get('/health', (_req, res) => {
+router.get(`/api/${env.apiVersion}/health`, (_req, res) => {
   res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
